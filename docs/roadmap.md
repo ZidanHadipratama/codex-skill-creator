@@ -1,0 +1,52 @@
+# Roadmap
+
+Date: 2026-04-24
+Project: Codex Skill Creator Improvement
+
+## Phase Summary
+
+| Phase | Status | Goal | Primary Output | Planner | Executor | Dependency | Checkpoint |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Phase 1 - Analysis | completed | Turn the Codex vs Claude comparison into implementation-ready artifacts | Gap analysis, prioritized backlog, verification plan, install-readiness criteria | `gpt-5.5` | `gpt-5.4` | External skill source paths available | Analysis artifacts approved |
+| Phase 2 - Staged Improvement | pending | Build and verify an improved staged version of the Codex `skill-creator` in this workspace | Updated local staged skill plus local verification results | `gpt-5.5` | `gpt-5.4` | Phase 1 outputs complete | Staged implementation verified |
+| Phase 3 - Install and Handoff | pending | Install the verified staged skill into the live Codex skill directory and document the result | Installed live skill, final notes, handoff state | `gpt-5.5` | `gpt-5.4` | Phase 2 verification complete | Live install complete |
+
+## Phase Details
+
+### Phase 1 - Analysis
+
+- Scope:
+  - identify structural gaps
+  - identify portable Claude capabilities
+  - identify non-portable Claude capabilities
+  - define how staged verification should work
+- Exits when:
+  - the analysis package is complete
+  - the backlog is prioritized
+  - Phase 2 has clear acceptance criteria
+
+### Phase 2 - Staged Improvement
+
+- Scope:
+  - create a local staged copy or equivalent workspace version of the Codex skill
+  - implement approved changes from the backlog
+  - verify the staged version locally
+- Exits when:
+  - the staged version satisfies the Phase 1 verification plan
+  - installation risk is understood and acceptable
+
+### Phase 3 - Install and Handoff
+
+- Scope:
+  - copy the verified staged result into the live Codex skill directory
+  - confirm expected files and metadata are present
+  - document the final state and any remaining gaps
+- Exits when:
+  - the live skill is updated
+  - the handoff is recorded
+
+## Role Mapping Guidance
+
+- Planner should own roadmap decisions, prioritization, and acceptance criteria.
+- Executor should own artifact production, staged implementation work, and verification.
+- If a later phase requires broader experimentation, keep the role mapping but update task contracts rather than rewriting the roadmap structure.

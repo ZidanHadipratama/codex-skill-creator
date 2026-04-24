@@ -264,7 +264,7 @@ Skill creation involves these steps:
 3. Initialize the skill (run init_skill.py)
 4. Edit the skill (implement resources and write SKILL.md)
 5. Design realistic evaluation prompts and success criteria
-6. Validate the skill (run quick_validate.py)
+6. Validate the skill with the Codex validation Python
 7. Iterate based on evidence from real usage and forward-test complex skills.
 
 Follow these steps in order, skipping only if there is a clear reason why they are not applicable.
@@ -434,7 +434,14 @@ If you are improving an existing skill, compare the old and revised versions on 
 Once development of the skill is complete, validate the skill folder to catch basic issues early:
 
 ```bash
-scripts/quick_validate.py <path/to/skill-folder>
+${CODEX_HOME:-$HOME/.codex}/.venv/bin/python scripts/quick_validate.py <path/to/skill-folder>
+```
+
+Use the Codex validation venv because `quick_validate.py` depends on `PyYAML`. If the venv does not exist yet, create it once and install the dependency:
+
+```bash
+python3 -m venv "${CODEX_HOME:-$HOME/.codex}/.venv"
+"${CODEX_HOME:-$HOME/.codex}/.venv/bin/python" -m pip install PyYAML
 ```
 
 The validation script checks YAML frontmatter format, required fields, and naming rules. If validation fails, fix the reported issues and run the command again.

@@ -10,6 +10,7 @@ Project: Codex Skill Creator Improvement
 | Phase 1 - Analysis | completed | Turn the Codex vs Claude comparison into implementation-ready artifacts | Gap analysis, prioritized backlog, verification plan, install-readiness criteria | `gpt-5.5` | `gpt-5.4` | External skill source paths available | Analysis artifacts approved |
 | Phase 2 - Staged Improvement | completed | Build and verify an improved staged version of the Codex `skill-creator` in this workspace | Updated local staged skill plus local verification results | `gpt-5.5` | `gpt-5.4` | Phase 1 outputs complete | Staged implementation verified |
 | Phase 3 - Install and Handoff | completed | Install the verified staged skill into the live Codex skill directory and document the result | Installed live skill, final notes, handoff state | `gpt-5.5` | `gpt-5.4` | Phase 2 verification complete | Live install complete |
+| Phase 4 - Lightweight Tooling and Validator Hardening | completed | Add small Codex-native eval support and resolve the validator dependency trap | Hardened validator ergonomics, lightweight eval artifacts, verified live reinstall | `gpt-5.5` | `gpt-5.4` | Phase 3 install complete | Tooling support verified |
 
 ## Phase Details
 
@@ -50,6 +51,27 @@ Project: Codex Skill Creator Improvement
 - The live Codex skill directory has been updated from the staged source.
 - The live install matches the staged source.
 - The final handoff state is recorded in the Frugent docs.
+
+### Phase 4 - Lightweight Tooling and Validator Hardening
+
+- Scope:
+  - re-baseline the staged and live skill copies
+  - improve validator ergonomics around the `PyYAML` dependency
+  - add lightweight Codex-native evaluation artifacts
+  - evaluate a small trigger-description helper scope
+  - verify and reinstall the staged skill if the new tooling passes
+- Exits when:
+  - the validation dependency path is clear and usable
+  - lightweight eval support is documented and scoped
+  - the staged skill validates
+  - the live install matches the staged source after reinstall
+
+### Phase 4 Result
+
+- A shared Codex validation venv exists at `/home/ikktaa/.codex/.venv` with `PyYAML` installed.
+- The skill validation instructions now use the shared Codex venv.
+- The evaluation reference includes old-vs-revised comparison and trigger-description query-set scaffolds.
+- The live Codex skill directory matches the staged source after reinstall.
 
 ## Role Mapping Guidance
 

@@ -1,3 +1,82 @@
+[progress] 2026-04-24 - Phase 4 plan activated
+
+- Added `Phase 4 - Lightweight Tooling and Validator Hardening` to the roadmap and marked it active.
+- Replaced the completed Phase 3 plan with a Phase 4 active plan.
+- Phase 4 task contracts now cover:
+  - staged/live re-baseline
+  - validator dependency hardening
+  - lightweight Codex-native eval artifacts
+  - trigger-description helper scope
+  - staged verification and live reinstall
+- Updated briefing, contracts, and test cases to align with active Phase 4 work.
+- Recommended next action updated to `$frugent-execute`.
+
+[progress] 2026-04-24 - P4-T1 re-baseline completed
+
+- Confirmed staged and live skill directories match with `diff -qr`.
+- Confirmed normalized staged and live file inventories match.
+- Confirmed plain system `python3` still fails to run `quick_validate.py` because `yaml` is unavailable:
+  - `ModuleNotFoundError: No module named 'yaml'`
+- Confirmed workspace `.venv` remains a working validation path:
+  - `.venv/bin/python staged-skill/skill-creator/scripts/quick_validate.py staged-skill/skill-creator`
+  - result: `Skill is valid!`
+- Updated the active task to `P4-T2`.
+
+[progress] 2026-04-24 - P4-T2 validator hardening completed
+
+- Created the shared Codex validation venv at `/home/ikktaa/.codex/.venv`.
+- Installed `PyYAML` into the shared Codex venv.
+- Updated `staged-skill/skill-creator/SKILL.md` so validation uses:
+  - `${CODEX_HOME:-$HOME/.codex}/.venv/bin/python scripts/quick_validate.py <path/to/skill-folder>`
+- Added the one-time venv creation and dependency install commands to the validation guidance.
+- Verified the staged skill with `/home/ikktaa/.codex/.venv/bin/python`; result: `Skill is valid!`
+- Installed the staged update into `/home/ikktaa/.codex/skills/.system/skill-creator`.
+- Confirmed live and staged skill directories match after install.
+- Verified the live installed skill with `/home/ikktaa/.codex/.venv/bin/python`; result: `Skill is valid!`
+- Updated the active task to `P4-T3`.
+
+[progress] 2026-04-24 - P4-T3 lightweight eval artifact completed
+
+- Extended `staged-skill/skill-creator/references/evaluation.md` with an old-vs-revised worksheet.
+- The worksheet captures:
+  - skill versions compared
+  - behavior to improve
+  - risks to watch
+  - realistic prompts
+  - success signals
+  - output locations
+  - observed improvements, regressions, and ambiguities
+  - final revision decision
+- Kept the artifact Markdown-based and tool-agnostic.
+- Left `staged-skill/skill-creator/SKILL.md` unchanged because it already links to the evaluation reference clearly and is at 499 lines.
+- Verified the staged skill with `/home/ikktaa/.codex/.venv/bin/python`; result: `Skill is valid!`
+- Updated the active task to `P4-T4`.
+
+[progress] 2026-04-24 - P4-T4 trigger-description helper scope completed
+
+- Extended `staged-skill/skill-creator/references/evaluation.md` with trigger-description query-set guidance.
+- Added a compact scaffold for:
+  - should-trigger queries
+  - should-not-trigger near misses
+  - under-trigger risk
+  - over-trigger risk
+  - final description decision
+- Explicitly kept automated trigger optimization, repeated model runs, and Claude-specific `claude -p` loops deferred.
+- Left `staged-skill/skill-creator/SKILL.md` unchanged because the evaluation reference is already discoverable and the main file is at 499 lines.
+- Verified the staged skill with `/home/ikktaa/.codex/.venv/bin/python`; result: `Skill is valid!`
+- Updated the active task to `P4-T5`.
+
+[progress] 2026-04-24 - P4-T5 verification and reinstall completed
+
+- Verified the staged skill with `/home/ikktaa/.codex/.venv/bin/python`; result: `Skill is valid!`
+- Confirmed the staged skill remains within size guidance:
+  - `SKILL.md`: 499 lines
+  - `references/evaluation.md`: 230 lines
+- Installed the staged skill into `/home/ikktaa/.codex/skills/.system/skill-creator`.
+- Confirmed live and staged skill directories match with `diff -qr`.
+- Verified the live installed skill with `/home/ikktaa/.codex/.venv/bin/python`; result: `Skill is valid!`
+- Marked Phase 4 complete in the Frugent docs.
+
 [progress] 2026-04-24 - Frugent initialized and first roadmap/plan scaffolded
 
 - Workspace classified as a fresh Frugent project.

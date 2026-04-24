@@ -15,8 +15,8 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Current Assignment
 
-- Current role: Executor completed Phase 3 handoff
-- Current roadmap phase: Phase 3 - Install and Handoff
+- Current role: Executor completed Phase 4
+- Current roadmap phase: Phase 4 - Lightweight Tooling and Validator Hardening
 - Current task: None; phase complete
 - Staging workspace: `/home/ikktaa/app/codex-skill-creator`
 - Live install target: `/home/ikktaa/.codex/skills/.system/skill-creator`
@@ -26,6 +26,7 @@ These preferences should be reused by default unless explicitly changed.
 - Phase 1: Analysis
 - Phase 2: Improvement in staging workspace
 - Phase 3: Install and handoff
+- Phase 4: Lightweight tooling and validator hardening
 
 ## Design Decisions
 
@@ -36,7 +37,7 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Immediate Goals
 
-1. Preserve the completed install state
+1. Preserve the completed Phase 4 install state
 2. Hand off cleanly to the next session if needed
 
 ## Recommended Next Action
@@ -75,3 +76,31 @@ Run `$frugent-handoff` if you want a saved session handoff.
 - `P3-T2` is complete: the verified staged skill was copied into `/home/ikktaa/.codex/skills/.system/skill-creator`.
 - `P3-T3` is complete: the live install matches the staged source with no file differences or inventory mismatches.
 - `P3-T4` is complete: the final handoff state has been recorded.
+- Phase 4 targets the residual gaps identified after install:
+  - plain `python3` still fails for `quick_validate.py` when `yaml` is missing
+  - the installed skill still lacks lightweight tooling around old-vs-revised eval evidence
+  - Claude-style heavy eval runners and viewer tooling remain intentionally out of scope unless replanned
+- `P4-T1` is complete:
+  - staged and live skill directories match with no file differences
+  - normalized file inventories match
+  - plain `python3` validator fails with `ModuleNotFoundError: No module named 'yaml'`
+  - `.venv/bin/python` validator succeeds with `Skill is valid!`
+- `P4-T2` is complete:
+  - created `/home/ikktaa/.codex/.venv`
+  - installed `PyYAML` into that shared Codex venv
+  - updated staged and live validation instructions to run `quick_validate.py` through `${CODEX_HOME:-$HOME/.codex}/.venv/bin/python`
+  - verified the live installed skill with `/home/ikktaa/.codex/.venv/bin/python`
+- `P4-T3` is complete:
+  - added an old-vs-revised comparison worksheet to `staged-skill/skill-creator/references/evaluation.md`
+  - kept the solution Markdown/file-based and tool-agnostic
+  - validated the staged skill with `/home/ikktaa/.codex/.venv/bin/python`
+- `P4-T4` is complete:
+  - added trigger-description query-set guidance to `staged-skill/skill-creator/references/evaluation.md`
+  - included should-trigger and should-not-trigger near-miss guidance
+  - explicitly deferred Claude-specific automated trigger optimization loops
+  - validated the staged skill with `/home/ikktaa/.codex/.venv/bin/python`
+- `P4-T5` is complete:
+  - validated the staged skill with `/home/ikktaa/.codex/.venv/bin/python`
+  - installed the staged skill into `/home/ikktaa/.codex/skills/.system/skill-creator`
+  - confirmed live and staged skill directories match with no file differences
+  - validated the live installed skill with `/home/ikktaa/.codex/.venv/bin/python`

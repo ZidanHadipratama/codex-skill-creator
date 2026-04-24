@@ -1,36 +1,46 @@
 # Test Cases
 
 Date: 2026-04-24
-Phase: Phase 3 - Install and Handoff
+Phase: Phase 4 - Lightweight Tooling and Validator Hardening
 
 ## Purpose
 
-These test cases validated the live install and final handoff state for Phase 3.
+These test cases validated the next improvement pass for the Codex `skill-creator`: better validator ergonomics, lightweight eval support, and a verified live reinstall.
 
-## Phase 3 Test Cases
+## Phase 4 Test Cases
 
-### TC-1: Live target boundary
+### TC-1: Staged and live baseline
 
-- Expectation: Only the intended live skill directory is updated.
-- Pass when: the install step is scoped to `/home/ikktaa/.codex/skills/.system/skill-creator` and no unrelated skill paths are changed.
+- Expectation: The executor knows whether staged and live copies match before editing.
+- Pass when: `diff -qr` or equivalent comparison is recorded before implementation changes.
 
-### TC-2: Live install matches staged source
+### TC-2: Plain Python validator failure is explainable
 
-- Expectation: The installed live skill matches the verified staged source where expected.
-- Pass when: key files such as `SKILL.md`, `agents/openai.yaml`, `references/`, `scripts/`, and `assets/` align with staging.
+- Expectation: A user running `quick_validate.py` without `yaml` gets a clear recovery path.
+- Pass when: system Python behavior is tested or documented, and the error path points users to the required dependency or venv path.
 
-### TC-3: Verification environment remains explainable
+### TC-3: Venv validator still passes
 
-- Expectation: The final state makes it clear how required validation was run.
-- Pass when: the handoff documents that `quick_validate.py` was run via the workspace-local `.venv` with `PyYAML` available.
+- Expectation: The existing workspace `.venv` remains a working validation path.
+- Pass when: `.venv/bin/python staged-skill/skill-creator/scripts/quick_validate.py staged-skill/skill-creator` returns success.
 
-### TC-4: Handoff quality
+### TC-4: Lightweight eval support is usable
 
-- Expectation: The project can be closed or resumed without ambiguity.
-- Pass when: the final docs state what was installed, what remains deferred, and what the next agent should do if any action remains.
+- Expectation: A future skill improvement can record prompts, expected criteria, observed behavior, and revision notes without a benchmark framework.
+- Pass when: the staged skill includes a discoverable artifact or reference for practical old-vs-revised comparison.
+
+### TC-5: Trigger-description support stays scoped
+
+- Expectation: Trigger-description improvements help query-set design without adding Claude-specific machinery.
+- Pass when: the staged skill has practical trigger-description guidance or a small scaffold, and heavy automation remains deferred unless justified.
+
+### TC-6: Live reinstall is verified
+
+- Expectation: The live Codex skill is updated only after staged verification passes.
+- Pass when: the live target matches the staged source after reinstall.
 
 ## Notes
 
-- `docs/phase-2-verification.md` remains the source of truth for why the staged result was considered install-ready.
-- Phase 3 should focus on live target correctness and handoff clarity, not on reopening Phase 2 feature scope.
-- All Phase 3 test cases passed during execution.
+- Phase 4 should improve tooling ergonomics and support artifacts, not reopen the full Claude benchmark/viewer feature set.
+- `docs/phase-1-analysis.md` remains the source for deferred Claude capabilities.
+- All Phase 4 test cases passed during execution.

@@ -11,6 +11,7 @@ Project: Codex Skill Creator Improvement
 | Phase 2 - Staged Improvement | completed | Build and verify an improved staged version of the Codex `skill-creator` in this workspace | Updated local staged skill plus local verification results | `gpt-5.5` | `gpt-5.4` | Phase 1 outputs complete | Staged implementation verified |
 | Phase 3 - Install and Handoff | completed | Install the verified staged skill into the live Codex skill directory and document the result | Installed live skill, final notes, handoff state | `gpt-5.5` | `gpt-5.4` | Phase 2 verification complete | Live install complete |
 | Phase 4 - Lightweight Tooling and Validator Hardening | completed | Add small Codex-native eval support and resolve the validator dependency trap | Hardened validator ergonomics, lightweight eval artifacts, verified live reinstall | `gpt-5.5` | `gpt-5.4` | Phase 3 install complete | Tooling support verified |
+| Phase 5 - Repository Installer and README | completed | Make the repo usable for installing the improved skill and validation venv | Installer script, README, verified repo install flow | `gpt-5.5` | `gpt-5.4` | Phase 4 tooling support complete | Installer verified |
 
 ## Phase Details
 
@@ -72,6 +73,27 @@ Project: Codex Skill Creator Improvement
 - The skill validation instructions now use the shared Codex venv.
 - The evaluation reference includes old-vs-revised comparison and trigger-description query-set scaffolds.
 - The live Codex skill directory matches the staged source after reinstall.
+
+### Phase 5 - Repository Installer and README
+
+- Scope:
+  - define the repository install contract
+  - add a repo-level installer script
+  - create a README for users who want to install the improved skill
+  - verify the installer against the current Codex home
+- Exits when:
+  - a user can run one documented installer command
+  - the installer creates or reuses the Codex validation venv
+  - the installer installs the staged skill into the expected Codex home
+  - validation passes after install
+
+### Phase 5 Result
+
+- Added `scripts/install.sh` as the repo-level installer.
+- Added `README.md` with install, validation, manual install, and troubleshooting guidance.
+- Verified the installer against `/home/ikktaa/.codex`.
+- Verified the installed skill matches `staged-skill/skill-creator`.
+- Verified the installed skill validates through `/home/ikktaa/.codex/.venv/bin/python`.
 
 ## Role Mapping Guidance
 

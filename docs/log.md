@@ -1,3 +1,80 @@
+[progress] 2026-04-24 - Phase 5 plan activated
+
+- Added `Phase 5 - Repository Installer and README` to the roadmap and marked it active.
+- Replaced the completed Phase 4 plan with a Phase 5 active plan.
+- Phase 5 task contracts now cover:
+  - installer contract and repo layout
+  - repo-level installer script
+  - repository README
+  - installer verification and phase checkpoint
+- Updated briefing, contracts, and test cases to align with active Phase 5 work.
+- Recommended next action updated to `$frugent-execute`.
+
+[progress] 2026-04-24 - P5-T1 installer contract completed
+
+- Confirmed install source remains `staged-skill/skill-creator`.
+- Confirmed staged and live skill directories currently match.
+- Confirmed there was no existing repo-level `scripts/` directory.
+- Added `docs/phase-5-installer-contract.md` documenting:
+  - install source
+  - default `CODEX_HOME`
+  - install target
+  - validation venv
+  - `PyYAML` dependency
+  - validation command
+  - installer behavior
+  - idempotency expectations
+  - non-goals
+- Confirmed repo-level installer path as `scripts/install.sh`.
+- Updated active task to `P5-T2`.
+
+[progress] 2026-04-24 - P5-T2 installer script completed
+
+- Added executable repo installer at `scripts/install.sh`.
+- Installer behavior:
+  - resolves repo root from its own location
+  - uses `${CODEX_HOME:-$HOME/.codex}` as the Codex home
+  - copies `staged-skill/skill-creator` into `${CODEX_HOME}/skills/.system/skill-creator`
+  - uses `rsync --delete` when available
+  - falls back to a scoped target-directory copy when `rsync` is unavailable
+  - creates or reuses `${CODEX_HOME}/.venv`
+  - installs or confirms `PyYAML`
+  - validates the installed skill through the Codex venv
+- Verified `bash -n scripts/install.sh` succeeds.
+- Ran `scripts/install.sh` against `/home/ikktaa/.codex`; result: success.
+- Confirmed live installed skill matches the staged source after installer run.
+- Confirmed `/home/ikktaa/.codex/.venv/bin/python` imports `yaml` version `6.0.3`.
+- Updated active task to `P5-T3`.
+
+[progress] 2026-04-24 - P5-T3 README completed
+
+- Added `README.md` for repository users.
+- Documented:
+  - repository purpose
+  - staged skill source
+  - default install target
+  - shared Codex validation venv
+  - quick install command
+  - custom `CODEX_HOME` usage
+  - installer behavior
+  - manual validation command
+  - manual install outline
+  - troubleshooting notes
+  - repository notes and non-included Claude tooling
+- Verified README paths and commands align with `scripts/install.sh`.
+- Confirmed `bash -n scripts/install.sh` still succeeds.
+- Updated active task to `P5-T4`.
+
+[progress] 2026-04-24 - P5-T4 installer verification and closeout completed
+
+- Confirmed `scripts/install.sh` is executable.
+- Confirmed `bash -n scripts/install.sh` succeeds.
+- Ran `scripts/install.sh` against `/home/ikktaa/.codex`; result: success.
+- Confirmed live installed skill matches `staged-skill/skill-creator` with `diff -qr`.
+- Confirmed `/home/ikktaa/.codex/.venv/bin/python` imports `yaml` version `6.0.3`.
+- Confirmed installed skill validates through the Codex venv; result: `Skill is valid!`
+- Marked Phase 5 complete in Frugent docs.
+
 [progress] 2026-04-24 - Phase 4 plan activated
 
 - Added `Phase 4 - Lightweight Tooling and Validator Hardening` to the roadmap and marked it active.

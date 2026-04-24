@@ -15,8 +15,8 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Current Assignment
 
-- Current role: Executor completed Phase 4
-- Current roadmap phase: Phase 4 - Lightweight Tooling and Validator Hardening
+- Current role: Executor completed Phase 5
+- Current roadmap phase: Phase 5 - Repository Installer and README
 - Current task: None; phase complete
 - Staging workspace: `/home/ikktaa/app/codex-skill-creator`
 - Live install target: `/home/ikktaa/.codex/skills/.system/skill-creator`
@@ -27,6 +27,7 @@ These preferences should be reused by default unless explicitly changed.
 - Phase 2: Improvement in staging workspace
 - Phase 3: Install and handoff
 - Phase 4: Lightweight tooling and validator hardening
+- Phase 5: Repository installer and README
 
 ## Design Decisions
 
@@ -37,7 +38,7 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Immediate Goals
 
-1. Preserve the completed Phase 4 install state
+1. Preserve the completed installer and README state
 2. Hand off cleanly to the next session if needed
 
 ## Recommended Next Action
@@ -104,3 +105,32 @@ Run `$frugent-handoff` if you want a saved session handoff.
   - installed the staged skill into `/home/ikktaa/.codex/skills/.system/skill-creator`
   - confirmed live and staged skill directories match with no file differences
   - validated the live installed skill with `/home/ikktaa/.codex/.venv/bin/python`
+- Phase 5 targets repo distribution:
+  - install source remains `staged-skill/skill-creator`
+  - installer should default to `${CODEX_HOME:-$HOME/.codex}`
+  - target path should be `skills/.system/skill-creator`
+  - installer should create or reuse `${CODEX_HOME:-$HOME/.codex}/.venv`
+  - installer should install `PyYAML` and validate the installed skill
+- `P5-T1` is complete:
+  - installer contract recorded in `docs/phase-5-installer-contract.md`
+  - repo-level script location confirmed as `scripts/install.sh`
+  - staged source and live install currently match
+- `P5-T2` is complete:
+  - created executable repo installer at `scripts/install.sh`
+  - installer resolves repo root from its own path
+  - installer copies `staged-skill/skill-creator` into `${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator`
+  - installer creates or reuses `${CODEX_HOME:-$HOME/.codex}/.venv`
+  - installer installs or confirms `PyYAML`
+  - installer validates the installed skill through the Codex venv
+  - installer was run successfully against `/home/ikktaa/.codex`
+- `P5-T3` is complete:
+  - added `README.md`
+  - documented purpose, staged source, install command, custom `CODEX_HOME`, validation command, manual install, troubleshooting, and repo notes
+  - verified README paths and commands match `scripts/install.sh`
+  - confirmed `bash -n scripts/install.sh` still passes
+- `P5-T4` is complete:
+  - verified `scripts/install.sh` is executable and passes `bash -n`
+  - ran `scripts/install.sh` successfully against `/home/ikktaa/.codex`
+  - confirmed live installed skill matches `staged-skill/skill-creator`
+  - confirmed `/home/ikktaa/.codex/.venv/bin/python` imports `yaml` version `6.0.3`
+  - confirmed installed skill validates through the Codex venv

@@ -1,16 +1,16 @@
 # Contracts
 
 Date: 2026-04-24
-Active phase: Phase 1 - Analysis
+Active phase: Phase 2 - Staged Improvement
 
 ## Contract Summary
 
 The active phase contains four task contracts:
 
-1. Map source inputs and staging assumptions
-2. Produce the structured gap analysis
-3. Convert the analysis into a prioritized backlog
-4. Define verification and install-readiness criteria
+1. Create the staged local skill copy
+2. Upgrade the skill workflow in `SKILL.md`
+3. Add lightweight evaluation support artifacts
+4. Verify the staged skill and prepare install readiness
 
 ## Contract Rules
 
@@ -19,19 +19,15 @@ The active phase contains four task contracts:
 - Scope changes that alter the phase goal should trigger replanning instead of ad hoc drift.
 - Roadmap changes should remain stable unless the actual project structure changes.
 
-## Acceptance Shape for Phase 1
+## Acceptance Shape for Phase 2
 
-Phase 1 is now complete. It required all of the following:
+Phase 2 is complete only when all of the following exist:
 
-- A structured analysis artifact that compares Codex and Claude `skill-creator`
-- A disposition for major Claude capabilities:
-  - keep
-  - adapt
-  - reject
-  - defer
-- A prioritized backlog for Phase 2 staged implementation
-- A verification plan for the staged workspace version
-- Install-readiness criteria for the live Codex skill directory
+- A local staged copy of the Codex `skill-creator`
+- A staged `SKILL.md` with stronger evaluation-oriented workflow guidance
+- Lightweight supporting artifacts or helper updates justified by the Phase 1 backlog
+- Verification results showing the staged skill is structurally sound and practically actionable
+- A clear install-readiness state for the later live install phase
 
 ## Blocker Policy
 

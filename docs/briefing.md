@@ -15,9 +15,9 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Current Assignment
 
-- Current role: Executor completed Phase 1 analysis
-- Current roadmap phase: Phase 1 complete, awaiting Phase 2 planning
-- Current task: Plan the staged improvement phase
+- Current role: Executor completed Phase 2
+- Current roadmap phase: Phase 2 complete, awaiting Phase 3 planning
+- Current task: Plan or activate Phase 3 install and handoff
 - Staging workspace: `/home/ikktaa/app/codex-skill-creator`
 - Live install target: `/home/ikktaa/.codex/skills/.system/skill-creator`
 
@@ -36,17 +36,39 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Immediate Goals
 
-1. Plan Phase 2 using `docs/phase-1-analysis.md`
-2. Create the staged local copy of the Codex `skill-creator`
-3. Implement the highest-priority workflow and evaluation improvements
-4. Verify staged behavior before any live install step
+1. Plan or activate Phase 3 using the verified staged result
+2. Copy the staged skill into the live Codex skill directory
+3. Confirm the live install matches the staged source
+4. Write the final handoff state
 
 ## Recommended Next Action
 
-Run `$frugent-plan` to create the active Phase 2 improvement plan from the completed analysis package.
+Run `$frugent-plan` to activate the Phase 3 install and handoff plan.
 
 ## Notes for the Next Agent
 
 - Use `docs/phase-1-analysis.md` as the source of truth for what to port, adapt, reject, or defer.
-- The first Phase 2 implementation step should create a staged local copy of the current Codex `skill-creator`.
-- Keep roadmap changes stable; use planning to activate Phase 2 rather than editing against the finished Phase 1 plan.
+- The staged local copy now exists at `/home/ikktaa/app/codex-skill-creator/staged-skill/skill-creator`.
+- `P2-T1` was verified structurally by file inventory and directory layout.
+- `P2-T2` updated the staged `SKILL.md` to add:
+  - explicit create-vs-improve working modes
+  - a draft/test/revise core workflow
+  - subjective-vs-objective evaluation guidance
+  - stronger existing-skill improvement guidance
+  - evidence-based iteration guidance
+- The staged `SKILL.md` was trimmed back to 500 lines to stay within its own size guidance.
+- `P2-T3` added lightweight evaluation support in `staged-skill/skill-creator/references/evaluation.md`.
+- The staged `SKILL.md` now links to that reference for:
+  - prompt-set design
+  - evidence logging
+  - old-vs-revised comparison rules
+  - revision questions
+- The staged `SKILL.md` now sits at 492 lines, keeping the main skill lean while moving reusable detail into references.
+- `P2-T4` verification is recorded in `docs/phase-2-verification.md`.
+- Verification result:
+  - workflow quality: pass
+  - practical actionability: pass
+  - scope discipline: pass
+  - structural validator: pass via workspace-local `.venv`
+- Workspace-local verification environment now exists at `/home/ikktaa/app/codex-skill-creator/.venv`.
+- Keep roadmap changes stable; execute against the active Phase 2 plan unless a blocker forces replanning.

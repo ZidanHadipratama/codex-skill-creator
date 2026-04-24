@@ -1,55 +1,43 @@
 # Test Cases
 
 Date: 2026-04-24
-Phase: Phase 1 - Analysis
+Phase: Phase 2 - Staged Improvement
 
 ## Purpose
 
-These test cases validate the quality of the Phase 1 analysis outputs, not the final skill implementation.
+These test cases validate the staged Phase 2 implementation of the improved Codex `skill-creator`.
 
-## Analysis Test Cases
+## Phase 2 Test Cases
 
-### TC-1: Coverage of comparison dimensions
+### TC-1: Structural integrity
 
 - Expectation: The analysis covers at least these areas:
-  - workflow design
-  - scaffolding and initialization
-  - validation
-  - evaluation and benchmarking
-  - packaging and metadata
-  - environment-specific constraints
-- Pass when: no major capability area from the compared skills is omitted.
+  - staged skill folder is complete
+  - `SKILL.md` is present
+  - expected supporting files remain coherent
+- Pass when: the staged skill validates and there is no confusion between staged and live targets.
 
-### TC-2: Decision usefulness
+### TC-2: New-skill authoring workflow is stronger
 
-- Expectation: The analysis does more than describe differences.
-- Pass when: major Claude capabilities are mapped to keep/adapt/reject/defer decisions with reasoning that can drive implementation.
+- Expectation: The staged `SKILL.md` provides a clearer draft, test, revise flow for creating a new skill.
+- Pass when: a reader can follow the staged workflow from intent capture through evaluation without needing the old analysis docs.
 
-### TC-3: Backlog actionability
+### TC-3: Existing-skill improvement workflow is stronger
 
-- Expectation: The backlog is sequenced for staged execution.
-- Pass when: a Phase 2 executor can begin implementation from the backlog without repeating the whole comparison.
+- Expectation: The staged `SKILL.md` now treats skill improvement as an evidence-based loop rather than only ad hoc forward-testing.
+- Pass when: the staged skill clearly explains how to compare current vs revised skill behavior and what evidence to retain.
 
-### TC-4: Verification quality
+### TC-4: Evaluation support is practical and lightweight
 
-- Expectation: The staged verification plan is measurable.
-- Pass when: the plan includes explicit checks for structure, behavior, and install-readiness rather than vague quality statements.
+- Expectation: Any added artifacts, references, or helper updates improve evaluation practicality without importing heavy Claude-only machinery.
+- Pass when: the staged skill supports realistic test prompts and evaluation notes with minimal unnecessary complexity.
 
-### TC-5: Install gate clarity
+### TC-5: Install gate remains explicit
 
-- Expectation: The analysis prevents premature changes to the live Codex skill.
-- Pass when: there is a clear statement of what must be validated in staging before installation is allowed.
+- Expectation: The staged implementation does not blur staging and live installation.
+- Pass when: the project state still makes it obvious that the live Codex skill must not be updated until Phase 3.
 
 ## Notes
 
-- These test cases should be updated in Phase 2 once the project begins validating the staged skill itself.
-- When planning Phase 2, extend this file with implementation and verification cases for the staged skill creator.
-
-## Phase 1 Result
-
-Phase 1 produced `docs/phase-1-analysis.md`, which addresses the analysis test cases by:
-
-- covering the major comparison dimensions
-- making keep/adapt/reject/defer decisions
-- defining a prioritized backlog
-- defining staged verification and install gates
+- `docs/phase-1-analysis.md` remains the source of truth for why these tests exist.
+- Phase 3 should replace these with live-install and handoff checks once staged verification is complete.

@@ -1,16 +1,16 @@
 # Contracts
 
 Date: 2026-04-24
-Active phase: Phase 2 - Staged Improvement
+Active phase: Phase 3 - Install and Handoff
 
 ## Contract Summary
 
-The active phase contains four task contracts:
+The phase is complete. The four task contracts were:
 
-1. Create the staged local skill copy
-2. Upgrade the skill workflow in `SKILL.md`
-3. Add lightweight evaluation support artifacts
-4. Verify the staged skill and prepare install readiness
+1. Validate install source and target boundary
+2. Install the staged skill into the live Codex path
+3. Verify live install matches staged source
+4. Write the final handoff state
 
 ## Contract Rules
 
@@ -19,17 +19,16 @@ The active phase contains four task contracts:
 - Scope changes that alter the phase goal should trigger replanning instead of ad hoc drift.
 - Roadmap changes should remain stable unless the actual project structure changes.
 
-## Acceptance Shape for Phase 2
+## Acceptance Shape for Phase 3
 
-Phase 2 is complete only when all of the following exist:
+Phase 3 was complete when all of the following existed:
 
-- A local staged copy of the Codex `skill-creator`
-- A staged `SKILL.md` with stronger evaluation-oriented workflow guidance
-- Lightweight supporting artifacts or helper updates justified by the Phase 1 backlog
-- Verification results showing the staged skill is structurally sound and practically actionable
-- A clear install-readiness state for the later live install phase
+- The live Codex skill directory has been updated from the verified staged source
+- The live install has been checked against the staged source
+- The final project state and any deferred items are recorded
+- The project can be closed or handed off without ambiguity
 
 ## Blocker Policy
 
-- If an execution path depends on missing local staging files, log the blocker and either create the staging structure in-scope or request replanning.
-- If a Claude capability is not portable to Codex without major redesign, mark it as `adapt` or `reject` with reasoning instead of forcing parity.
+- If the live install target differs unexpectedly from the staged source boundary, stop and log a blocker instead of improvising.
+- If the live install cannot be cleanly verified after copy, stop and log a blocker instead of claiming completion.

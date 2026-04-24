@@ -88,6 +88,47 @@
   - improved staged workflow quality: pass
   - practical actionability: pass
   - scope discipline relative to the Phase 1 backlog: pass
-  - required structural validator: pass
+- required structural validator: pass
 - Staged skill is now install-ready for Phase 3.
 - Recommended next action is `$frugent-plan` for Phase 3 install and handoff.
+
+[progress] 2026-04-24 - Phase 3 plan activated
+
+- Marked `Phase 3 - Install and Handoff` as active in `docs/roadmap.md`.
+- Replaced the completed Phase 2 plan with a Phase 3 install/handoff plan in `docs/plan.md`.
+- Phase 3 task contracts now cover:
+  - install source and target boundary validation
+  - live install into the Codex skill path
+  - live-vs-staged verification
+  - final handoff state
+- Updated briefing, contracts, and test cases to align with active Phase 3 work.
+- Recommended next action updated to `$frugent-execute`.
+
+[progress] 2026-04-24 - P3-T1 install boundary validated
+
+- Confirmed the staged install source at `/home/ikktaa/app/codex-skill-creator/staged-skill/skill-creator`.
+- Confirmed the live target boundary at `/home/ikktaa/.codex/skills/.system/skill-creator`.
+- Verified the staged tree is intentionally larger than the live target because it includes the Phase 2 addition `references/evaluation.md`.
+- Confirmed the live target does not contain any unrelated skill paths, so the upcoming copy step can remain tightly scoped.
+- Updated the briefing to hand off to `P3-T2`.
+
+[progress] 2026-04-24 - P3-T2 live install completed
+
+- Copied the verified staged skill into `/home/ikktaa/.codex/skills/.system/skill-creator` with a clean mirror of the staged tree.
+- Verified the live target matches the staged source with `diff -qr`; no differences were reported.
+- Kept the install scoped to the intended live skill directory only.
+- Updated the briefing to hand off to `P3-T3`.
+
+[progress] 2026-04-24 - P3-T3 live verification completed
+
+- Re-ran the live-vs-staged comparison after install.
+- Confirmed `diff -qr` reports no differences between the staged skill and the live Codex skill directory.
+- Confirmed the file inventory also matches exactly when normalized to relative paths.
+- Updated the briefing to hand off to `P3-T4`.
+
+[progress] 2026-04-24 - P3-T4 final handoff completed
+
+- Marked Phase 3 complete in the active Frugent state documents.
+- Preserved the live install as the final project output.
+- Recorded that the workspace is ready for a clean session handoff.
+- Noted that the only remaining untracked item in the repo is the pre-existing `.codex` file.

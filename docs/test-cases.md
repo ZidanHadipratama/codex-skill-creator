@@ -1,43 +1,36 @@
 # Test Cases
 
 Date: 2026-04-24
-Phase: Phase 2 - Staged Improvement
+Phase: Phase 3 - Install and Handoff
 
 ## Purpose
 
-These test cases validate the staged Phase 2 implementation of the improved Codex `skill-creator`.
+These test cases validated the live install and final handoff state for Phase 3.
 
-## Phase 2 Test Cases
+## Phase 3 Test Cases
 
-### TC-1: Structural integrity
+### TC-1: Live target boundary
 
-- Expectation: The analysis covers at least these areas:
-  - staged skill folder is complete
-  - `SKILL.md` is present
-  - expected supporting files remain coherent
-- Pass when: the staged skill validates and there is no confusion between staged and live targets.
+- Expectation: Only the intended live skill directory is updated.
+- Pass when: the install step is scoped to `/home/ikktaa/.codex/skills/.system/skill-creator` and no unrelated skill paths are changed.
 
-### TC-2: New-skill authoring workflow is stronger
+### TC-2: Live install matches staged source
 
-- Expectation: The staged `SKILL.md` provides a clearer draft, test, revise flow for creating a new skill.
-- Pass when: a reader can follow the staged workflow from intent capture through evaluation without needing the old analysis docs.
+- Expectation: The installed live skill matches the verified staged source where expected.
+- Pass when: key files such as `SKILL.md`, `agents/openai.yaml`, `references/`, `scripts/`, and `assets/` align with staging.
 
-### TC-3: Existing-skill improvement workflow is stronger
+### TC-3: Verification environment remains explainable
 
-- Expectation: The staged `SKILL.md` now treats skill improvement as an evidence-based loop rather than only ad hoc forward-testing.
-- Pass when: the staged skill clearly explains how to compare current vs revised skill behavior and what evidence to retain.
+- Expectation: The final state makes it clear how required validation was run.
+- Pass when: the handoff documents that `quick_validate.py` was run via the workspace-local `.venv` with `PyYAML` available.
 
-### TC-4: Evaluation support is practical and lightweight
+### TC-4: Handoff quality
 
-- Expectation: Any added artifacts, references, or helper updates improve evaluation practicality without importing heavy Claude-only machinery.
-- Pass when: the staged skill supports realistic test prompts and evaluation notes with minimal unnecessary complexity.
-
-### TC-5: Install gate remains explicit
-
-- Expectation: The staged implementation does not blur staging and live installation.
-- Pass when: the project state still makes it obvious that the live Codex skill must not be updated until Phase 3.
+- Expectation: The project can be closed or resumed without ambiguity.
+- Pass when: the final docs state what was installed, what remains deferred, and what the next agent should do if any action remains.
 
 ## Notes
 
-- `docs/phase-1-analysis.md` remains the source of truth for why these tests exist.
-- Phase 3 should replace these with live-install and handoff checks once staged verification is complete.
+- `docs/phase-2-verification.md` remains the source of truth for why the staged result was considered install-ready.
+- Phase 3 should focus on live target correctness and handoff clarity, not on reopening Phase 2 feature scope.
+- All Phase 3 test cases passed during execution.

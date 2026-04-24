@@ -15,9 +15,9 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Current Assignment
 
-- Current role: Executor completed Phase 2
-- Current roadmap phase: Phase 2 complete, awaiting Phase 3 planning
-- Current task: Plan or activate Phase 3 install and handoff
+- Current role: Executor completed Phase 3 handoff
+- Current roadmap phase: Phase 3 - Install and Handoff
+- Current task: None; phase complete
 - Staging workspace: `/home/ikktaa/app/codex-skill-creator`
 - Live install target: `/home/ikktaa/.codex/skills/.system/skill-creator`
 
@@ -36,14 +36,12 @@ These preferences should be reused by default unless explicitly changed.
 
 ## Immediate Goals
 
-1. Plan or activate Phase 3 using the verified staged result
-2. Copy the staged skill into the live Codex skill directory
-3. Confirm the live install matches the staged source
-4. Write the final handoff state
+1. Preserve the completed install state
+2. Hand off cleanly to the next session if needed
 
 ## Recommended Next Action
 
-Run `$frugent-plan` to activate the Phase 3 install and handoff plan.
+Run `$frugent-handoff` if you want a saved session handoff.
 
 ## Notes for the Next Agent
 
@@ -71,4 +69,9 @@ Run `$frugent-plan` to activate the Phase 3 install and handoff plan.
   - scope discipline: pass
   - structural validator: pass via workspace-local `.venv`
 - Workspace-local verification environment now exists at `/home/ikktaa/app/codex-skill-creator/.venv`.
-- Keep roadmap changes stable; execute against the active Phase 2 plan unless a blocker forces replanning.
+- Phase 3 should use the staged skill at `/home/ikktaa/app/codex-skill-creator/staged-skill/skill-creator` as the only install source.
+- Keep roadmap changes stable; execute against the active Phase 3 plan unless a blocker forces replanning.
+- `P3-T1` is complete: the staged source and live target boundary were confirmed cleanly.
+- `P3-T2` is complete: the verified staged skill was copied into `/home/ikktaa/.codex/skills/.system/skill-creator`.
+- `P3-T3` is complete: the live install matches the staged source with no file differences or inventory mismatches.
+- `P3-T4` is complete: the final handoff state has been recorded.
